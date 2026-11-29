@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RealArt: Functional Articulated 3D Assets From a Single Image</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RealArt: Reconstructing Functional Articulated 3D Assets From a Single Image</title>
 <meta name="description" content="RealArt reconstructs visually faithful, functionally articulated, simulation-ready 3D assets from a single image, with interior completion and execution-guided refinement.">
 <meta property="og:title" content="RealArt: Reconstructing Functional Articulated 3D Assets From a Single Image">
 <meta property="og:description" content="An agent-guided approach for reconstructing visually faithful, simulation-ready articulated assets from a single image.">
@@ -12,204 +12,181 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M9 7h9v18H9z' fill='%23fff'/%3E%3Cpath d='M18 7l6 3v18l-6-3z' fill='%230071e3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
-<script>document.documentElement.classList.add('js')</script>
 <script src="assets/site.js" defer></script>
 </head>
 <body>
+<main id="top">
 
-<nav class="nav" aria-label="RealArt">
-  <a class="nav-title" href="#top">RealArt</a>
-</nav>
-
-<main id="main">
-
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="wrap">
-    <p class="eyebrow rv">RealArt</p>
-    <h1 class="hx title rv">Reconstructing Functional Articulated 3D Assets From a Single Image</h1>
-    <!-- TODO: replace with the author list after the review period -->
-    <p class="authors rv"><b>Anonymous Authors</b></p>
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <h1 class="hero__title">
+      <span class="hero__title-main">RealArt:</span>
+      <span class="hero__title-sub">Reconstructing Functional Articulated 3D Assets From a Single Image</span>
+    </h1>
+    <!-- Replace with the author list after the review period -->
+    <p class="authors">Anonymous Authors</p>
   </div>
-  <div class="wrap-mid hero-stage">
-    <div class="ph rv">
-      <video id="heroV" src="media/video/teaser_room.mp4" poster="media/video/teaser_room.jpg" muted loop playsinline autoplay preload="auto" aria-label="Reconstructed assets in a Blender-built room, operated by a robot arm"></video>
-      <button class="vbtn" id="heroBtn" type="button" aria-label="Pause the video">
-        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-      </button>
+  <div class="container hero__teaser">
+    <div class="frame">
+      <video src="media/video/teaser_room.mp4" poster="media/video/teaser_room.jpg" muted loop playsinline autoplay preload="auto" controls aria-label="Reconstructed assets in a Blender-built room, operated by a robot arm"></video>
     </div>
   </div>
 </section>
 
-<!-- HIGHLIGHTS -->
-<section class="sec band clip" id="highlights" aria-roledescription="carousel" aria-label="Highlights">
-  <div class="wrap headrow">
-    <h2 class="hl-head rv">Highlights</h2>
-  </div>
-  <div class="track" id="hlTrack">
-    <article class="hcard" aria-label="1 of 4">
-      <h3>Asset Showcase with Robot Manipulation</h3>
-      <div class="ph"><video data-src="media/video/teaser_room.mp4" poster="media/video/teaser_room.jpg" muted loop playsinline preload="none"></video></div>
-    </article>
-    <article class="hcard" aria-label="2 of 4">
-      <h3>Simulation-Ready Assets in Indoor Scenes</h3>
-      <div class="ph"><video data-src="media/video/scene_house.mp4" poster="media/video/scene_house.jpg" muted loop playsinline preload="none"></video></div>
-    </article>
-    <article class="hcard" aria-label="3 of 4">
-      <h3>Beyond Articulation: Physical Interactions</h3>
-      <div class="ph"><video data-src="media/video/physics.mp4" poster="media/video/physics.jpg" muted loop playsinline preload="none"></video></div>
-    </article>
-    <article class="hcard" aria-label="4 of 4">
-      <h3>Comparison with SOTA Methods</h3>
-      <div class="ph"><video data-src="media/video/comp_video.mp4" poster="media/video/comp_video.jpg" muted loop playsinline preload="none"></video></div>
-    </article>
-  </div>
-  <div class="wrap arrows">
-    <button class="arrow" id="hlPrev" type="button" aria-label="Previous highlight"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="arrow" id="hlNext" type="button" aria-label="Next highlight"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<!-- Abstract -->
+<section class="section" id="abstract">
+  <div class="container">
+    <div class="section__head"><h2>Abstract</h2></div>
+    <p class="abstract">Reconstructing articulated objects from a single image requires more than recovering their visible geometry. The resulting assets must preserve realistic appearance while supporting functional motion and physically plausible interactions across different configurations. Existing methods often struggle to recover complex mechanical relationships, complete occluded interiors, and maintain physical consistency during articulation. We present <b>RealArt</b>, an agent-guided approach for reconstructing visually faithful, simulation-ready articulated assets from a single image. RealArt integrates detailed part-aware reconstruction with functional reasoning to infer rigid-body assignments, joint relationships, and mechanical constraints, enabling coordinated articulation of complex mechanisms. To recover hidden structures, we introduce an <b>open-state generation model</b> adapted from collected product images, providing visual guidance for interior geometry completion and appearance refinement. We further construct physically interactive assets by modeling material properties, attachment, support, and contact relationships. Rather than relying on a single reconstruction pass, RealArt employs <b>execution-guided refinement</b> that evaluates the assembled asset through simulated interactions, identifies structural and functional inconsistencies, and iteratively corrects geometry, articulation, and physical parameters.</p>
   </div>
 </section>
 
-<!-- ABSTRACT + STATS -->
-<section class="sec" id="abstract">
-  <div class="wrap-copy">
-    <h2 class="hl-head rv">Abstract</h2>
-        <div class="lede rv">
-      <p>Reconstructing articulated objects from a single image requires more than recovering their visible geometry. The resulting assets must preserve realistic appearance while supporting functional motion and physically plausible interactions across different configurations. Existing methods often struggle to recover complex mechanical relationships, complete occluded interiors, and maintain physical consistency during articulation.</p>
-      <p>We present <b>RealArt</b>, an agent-guided approach for reconstructing visually faithful, simulation-ready articulated assets from a single image. RealArt integrates detailed part-aware reconstruction with functional reasoning to infer rigid-body assignments, joint relationships, and mechanical constraints, enabling coordinated articulation of complex mechanisms. To recover hidden structures, we introduce an <b>open-state generation model</b> adapted from collected product images, providing visual guidance for interior geometry completion and appearance refinement. We further construct physically interactive assets by modeling material properties, attachment, support, and contact relationships. Rather than relying on a single reconstruction pass, RealArt employs <b>execution-guided refinement</b> that evaluates the assembled asset through simulated interactions, identifies structural and functional inconsistencies, and iteratively corrects geometry, articulation, and physical parameters.</p>
-    </div>
-  </div>
-</section>
-
-<!-- METHOD -->
-<section class="sec band" id="method">
-  <div class="wrap">
-    <div class="wrap-copy" style="width:auto;max-width:var(--copy);margin:0">
-      <h2 class="hl-head rv">Method</h2>
-    </div>
-    <figure class="fig rv">
-      <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/method.jpg" alt="Overview of the RealArt pipeline: functional part decomposition, kinematic modeling, interior completion from open-state references, and physical modeling with execution-guided refinement" ></div>
-      <figcaption><b>Overview of RealArt.</b> Given a single image, RealArt reconstructs a textured, simulation-ready articulated asset through agent-guided functional part decomposition, kinematic modeling, interior completion guided by generated open-state references, and physical modeling with simulation-based validation. Click to enlarge.</figcaption>
+<!-- Method -->
+<section class="section" id="method">
+  <div class="container">
+    <div class="section__head"><h2>Method</h2></div>
+    <figure class="fig">
+      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/method.jpg" width="2600" height="1402" alt="Overview of the RealArt pipeline: functional part decomposition, kinematic modeling, interior completion from open-state references, and physical modeling with execution-guided refinement"></div>
+      <figcaption class="caption"><b>Overview of RealArt.</b> Given a single image, RealArt reconstructs a textured, simulation-ready articulated asset through agent-guided functional part decomposition, kinematic modeling, interior completion guided by generated open-state references, and physical modeling with simulation-based validation.</figcaption>
     </figure>
-    <div class="steps">
-      <div class="step rv"><span class="k">STAGE 1</span><h3>Functional Part Decomposition</h3><p>TRELLIS.2 reconstructs a textured exterior. A vision-language agent splits it into functional parts and decides which parts share a rigid body, without losing source geometry, UVs or textures.</p></div>
-      <div class="step rv"><span class="k">STAGE 2</span><h3>Kinematic Modeling and Validation</h3><p>The agent proposes joint types from function. Axes, pivots and frames are fit to measured geometry, and loop-closure constraints let coupled and closed-chain mechanisms move together.</p></div>
-      <div class="step rv"><span class="k">STAGE 3</span><h3>Interior Completion from Open-State References</h3><p>A Qwen-Image model with LoRA, adapted on closed/open product-image pairs, imagines the opened object. Shelves, bins and drums are then built inside the measured cavity and attached to the right body.</p></div>
-      <div class="step rv"><span class="k">STAGE 4</span><h3>Physical Modeling and Execution-Guided Refinement</h3><p>The asset runs in MuJoCo. Renders and numerical checks locate the faulty part, the agent edits it, and the edit is kept only if no earlier check regresses.</p></div>
-    </div>
+
+    <h3 class="sub">Functional Part Decomposition</h3>
+    <p class="prose">TRELLIS.2 reconstructs a textured exterior. A vision-language agent decomposes it into functional parts and determines which parts share a rigid body, while preserving the source geometry, UVs, and textures.</p>
+
+    <h3 class="sub">Kinematic Modeling and Validation</h3>
+    <p class="prose">The agent proposes joint types from part function. Joint axes, pivots, and frames are fitted to the measured geometry, and loop-closure constraints allow coupled and closed-chain mechanisms to move consistently.</p>
+
+    <h3 class="sub">Interior Completion from Open-State References</h3>
+    <p class="prose">An open-state generation model, obtained by adapting Qwen-Image with LoRA on closed/open product-image pairs, produces a reference image of the opened object. Interior structures such as shelves, bins, and drums are then constructed inside the measured cavity and attached to the corresponding rigid body.</p>
+
+    <h3 class="sub">Physical Modeling and Execution-Guided Refinement</h3>
+    <p class="prose">The assembled asset is executed in MuJoCo. Rendered results and simulation checks localize the faulty part, the agent edits it, and an edit is accepted only if no previously passed check regresses.</p>
   </div>
 </section>
 
-<!-- QUALITATIVE COMPARISONS -->
-<section class="sec" id="results">
-  <div class="wrap">
-    <div class="center">
-      <h2 class="hl-head rv">Qualitative Comparison</h2>
-    </div>
-    <div class="seg-row"><div class="seg" role="tablist" aria-label="Comparison sets" data-tabs="cmp">
-      <button role="tab" aria-selected="true" aria-controls="cmp-wild" id="t-wild">In the wild</button>
-      <button role="tab" aria-selected="false" aria-controls="cmp-mob" id="t-mob" tabindex="-1">PhysX-Mobility</button>
-      <button role="tab" aria-selected="false" aria-controls="cmp-sim" id="t-sim" tabindex="-1">SimReady</button>
-      <button role="tab" aria-selected="false" aria-controls="cmp-agent" id="t-agent" tabindex="-1">Coding agents</button>
-    </div></div>
+<!-- Qualitative comparison -->
+<section class="section" id="comparison">
+  <div class="container">
+    <div class="section__head"><h2>Qualitative Comparison</h2></div>
+    <div data-tabs>
+      <div class="tabs__platter"><div class="tabs__list" role="tablist" aria-label="Comparison sets">
+        <button class="tabs__tab" role="tab" aria-selected="true" aria-controls="c-sota" id="ct-sota">State-of-the-Art Methods</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="c-mob" id="ct-mob" tabindex="-1">PhysX-Mobility</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="c-sim" id="ct-sim" tabindex="-1">SimReady</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="c-agent" id="ct-agent" tabindex="-1">Coding Agents</button>
+      </div></div>
 
-    <div class="panel" role="tabpanel" id="cmp-wild" aria-labelledby="t-wild">
-      <div class="stack">
-        <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/main-comparison.jpg" alt="Qualitative comparison on a laptop, range cooker, office chair, colored sideboard, glass-front cabinet and refrigerator" ></div>
-        <div class="ph"><img class="zoom" loading="lazy" decoding="async" src="media/fig/IN_THE_WILD.jpg" alt="In-the-wild reconstructions: rice cooker, kettle and refrigerator in kitchen scenes" ></div>
-      </div>
-    </div>
-
-    <div class="panel" role="tabpanel" id="cmp-mob" aria-labelledby="t-mob" hidden>
-      <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/benchmark_comparison.jpg" alt="Comparison on PhysX-Mobility: laptop, chest and oven" ></div>
-    </div>
-
-    <div class="panel" role="tabpanel" id="cmp-sim" aria-labelledby="t-sim" hidden>
-      <div class="stack">
-        <div class="ph"><video data-src="media/video/comp_simready.mp4" poster="media/video/comp_simready.jpg" muted loop playsinline preload="none" aria-label="Comparison with state-of-the-art methods on SimReady assets"></video></div>
-        <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/supp_comparison_paired.jpg" alt="Ten additional comparisons on NVIDIA SimReady assets, closed and open states" ></div>
-      </div>
-    </div>
-
-    <div class="panel" role="tabpanel" id="cmp-agent" aria-labelledby="t-agent" hidden>
-      <div class="stack">
-        <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/comp-gpt.jpg" alt="Comparison with GPT 6-Astra and Claude Fable 5.1 on a microwave and an oven" ></div>
-        <div class="duo" style="margin-top:0">
-          <div class="ph"><video data-src="media/video/comp_codex.mp4" poster="media/video/comp_codex.jpg" muted loop playsinline preload="none" aria-label="RealArt compared with Codex plus Blender on a rolling cabinet"></video></div>
-          <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/codex_cabinet_vise.jpg" alt="RealArt versus Codex on a rolling cabinet and a bench vise" ></div>
+      <div class="panel" role="tabpanel" id="c-sota" aria-labelledby="ct-sota">
+        <div>
+          <div class="frame"><video data-src="media/video/comp_video.mp4" poster="media/video/comp_video.jpg" muted loop playsinline preload="none" controls></video></div>
+          <p class="caption"><b>Comparison with state-of-the-art methods.</b></p>
         </div>
+        <figure class="fig">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/main-comparison.jpg" alt="Qualitative comparison on a laptop, range cooker, office chair, colored sideboard, glass-front cabinet and refrigerator"></div>
+          <figcaption class="caption"><b>Qualitative comparison</b> on a laptop, range cooker, office chair, sideboard, glass-front cabinet, and refrigerator.</figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/IN_THE_WILD.jpg" alt="In-the-wild reconstructions: rice cooker, kettle and refrigerator in kitchen scenes"></div>
+          <figcaption class="caption"><b>In-the-wild results.</b></figcaption>
+        </figure>
+      </div>
+
+      <div class="panel" role="tabpanel" id="c-mob" aria-labelledby="ct-mob" hidden>
+        <figure class="fig">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/benchmark_comparison.jpg" alt="Comparison on PhysX-Mobility: laptop, chest and oven"></div>
+          <figcaption class="caption"><b>Comparison on PhysX-Mobility.</b></figcaption>
+        </figure>
+      </div>
+
+      <div class="panel" role="tabpanel" id="c-sim" aria-labelledby="ct-sim" hidden>
+        <div>
+          <div class="frame"><video data-src="media/video/comp_simready.mp4" poster="media/video/comp_simready.jpg" muted loop playsinline preload="none" controls aria-label="Comparison with state-of-the-art methods on SimReady assets"></video></div>
+          <p class="caption"><b>Comparison with state-of-the-art methods on SimReady assets.</b></p>
+        </div>
+        <figure class="fig">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/supp_comparison_paired.jpg" alt="Additional comparisons on NVIDIA SimReady assets, closed and open states"></div>
+          <figcaption class="caption"><b>Additional comparisons on SimReady assets</b> in closed and open states.</figcaption>
+        </figure>
+      </div>
+
+      <div class="panel" role="tabpanel" id="c-agent" aria-labelledby="ct-agent" hidden>
+        <figure class="fig">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/comp-gpt.jpg" alt="Comparison with GPT 6-Astra and Claude Fable 5.1 on a microwave and an oven"></div>
+          <figcaption class="caption"><b>Comparison with coding agents</b> on a microwave and an oven.</figcaption>
+        </figure>
+        <div>
+          <div class="frame"><video data-src="media/video/comp_codex.mp4" poster="media/video/comp_codex.jpg" muted loop playsinline preload="none" controls aria-label="RealArt compared with Codex plus Blender on a rolling cabinet"></video></div>
+          <p class="caption"><b>RealArt vs. Codex with Blender</b> on a rolling cabinet.</p>
+        </div>
+        <figure class="fig">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/codex_cabinet_vise.jpg" alt="RealArt versus Codex on a rolling cabinet and a bench vise"></div>
+          <figcaption class="caption"><b>RealArt vs. Codex</b> on a rolling cabinet and a bench vise.</figcaption>
+        </figure>
       </div>
     </div>
   </div>
 </section>
 
-
-<!-- ABLATION + REFINEMENT -->
-<section class="sec" id="refine">
-  <div class="wrap">
-    <h2 class="hl-head rv">Ablation Studies</h2>
-
-    <figure class="fig rv">
-      <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/fig_ablation_combined.jpg" alt="Ablation on a refrigerator and a washing machine: without open-state reference, without interior, ours, and refinement iterations 0 to 2" ></div>
-      <figcaption><b>Ablation.</b> Open-state references and interior completion recover coherent interiors; successive refinement iterations fix the washer door and align the fridge's door bins.</figcaption>
+<!-- Ablation -->
+<section class="section" id="ablation">
+  <div class="container">
+    <div class="section__head"><h2>Ablation Studies</h2></div>
+    <figure class="fig">
+      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/fig_ablation_combined.jpg" alt="Ablation on a refrigerator and a washing machine: without open-state reference, without interior, ours, and refinement iterations"></div>
+      <figcaption class="caption"><b>Ablation of open-state references, interior completion, and refinement.</b> Open-state references and interior completion recover coherent interiors; successive refinement iterations correct the washer door and align the refrigerator's door bins.</figcaption>
     </figure>
-
-
-    <figure class="fig rv">
-      <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/fig2_wrong_joint_repair.jpg" alt="Refinement iterations 0 to 3 correcting wrong joints on several objects" ></div>
-      <figcaption><b>Execution-guided articulation refinement.</b> Each row goes from the initial articulated asset (iteration 0) to iteration 3. Blue annotations show joint axes and motion directions; the cabinet's drawers are corrected from a swinging to a sliding motion.</figcaption>
+    <figure class="fig">
+      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/fig2_wrong_joint_repair.jpg" alt="Refinement iterations correcting wrong joints on several objects"></div>
+      <figcaption class="caption"><b>Execution-guided articulation refinement.</b> Each row goes from the initial articulated asset (iteration 0) to iteration 3. Blue annotations show joint axes and motion directions; the cabinet's drawers are corrected from a swinging to a sliding motion.</figcaption>
     </figure>
-
-    <figure class="fig rv">
-      <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/ablation-part.jpg" alt="Agent-guided functional segmentation versus OmniPart on a vise, pliers, microwave and washing machine" ></div>
-      <figcaption><b>Ablation of agent-guided functional part segmentation.</b> With OmniPart segmentation the plier handles move without opening the jaws and the microwave split crosses the door and control panel. Agent-guided decomposition keeps parts with different motion roles apart.</figcaption>
+    <figure class="fig">
+      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/ablation-part.jpg" alt="Agent-guided functional segmentation versus OmniPart on a vise, pliers, microwave and washing machine"></div>
+      <figcaption class="caption"><b>Ablation of agent-guided functional part segmentation.</b> With OmniPart segmentation, the plier handles move without opening the jaws and the microwave split crosses the door and control panel. Agent-guided decomposition separates parts with different motion roles.</figcaption>
     </figure>
   </div>
 </section>
 
-<!-- PHYSICS -->
-<section class="sec band" id="physics">
-  <div class="wrap">
-    <h2 class="hl-head rv">Physical Interaction Validation</h2>
-    <div class="ph rv" style="margin-top:48px"><video data-src="media/video/physics.mp4" poster="media/video/physics.jpg" muted loop playsinline preload="none" aria-label="Physical interactions with reconstructed assets"></video></div>
-    <figure class="fig rv">
-      <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/drop.jpg" alt="A refrigerator opens and fruit falls from its shelf onto the floor" ></div>
-      <figcaption><b>MuJoCo interaction.</b> The refrigerator keeps its articulation and interior during interaction; fruit released from a door bin falls under gravity and comes to rest on the floor.</figcaption>
+<!-- Physical interaction -->
+<section class="section" id="physics">
+  <div class="container">
+    <div class="section__head"><h2>Physical Interaction Validation</h2></div>
+    <div class="frame"><video data-src="media/video/physics.mp4" poster="media/video/physics.jpg" muted loop playsinline preload="none" controls aria-label="Physical interactions with reconstructed assets"></video></div>
+    <figure class="fig">
+      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/drop.jpg" alt="A refrigerator opens and fruit falls from its shelf onto the floor"></div>
+      <figcaption class="caption"><b>Interaction in MuJoCo.</b> The refrigerator preserves its articulation and interior during interaction; fruit released from a door bin falls under gravity and comes to rest on the floor.</figcaption>
     </figure>
-    <figure class="fig rv">
-      <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/supp_physical_combined.jpg" alt="Additional physical effects: falling contents, cloth in a rotating drum, a fracturing bottle releasing liquid, a brittle container breaking" ></div>
-      <figcaption><b>Additional physical effects.</b> From top: contents fall after their support is removed; cloth deforms in a rotating drum; a bottle fractures and releases liquid (SPH); a brittle container breaks into fragments.</figcaption>
+    <figure class="fig">
+      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/supp_physical_combined.jpg" alt="Additional physical effects: falling contents, cloth in a rotating drum, a fracturing bottle releasing liquid, a brittle container breaking"></div>
+      <figcaption class="caption"><b>Additional physical effects.</b> From top: contents fall after their support is removed; cloth deforms in a rotating drum; a bottle fractures and releases liquid (SPH); a brittle container breaks into fragments.</figcaption>
     </figure>
   </div>
 </section>
 
-<!-- ROBOT -->
-<section class="sec" id="robot">
-  <div class="wrap">
-    <h2 class="hl-head rv">Robotic Manipulation in Simulation</h2>
-    <div class="ph rv" style="margin-top:48px"><video data-src="media/video/scene_house.mp4" poster="media/video/scene_house.jpg" muted loop playsinline preload="none" aria-label="A mobile manipulator in a house populated with reconstructed articulated assets"></video></div>
-    <div class="duo">
-      <figure class="fig rv" style="margin:0">
-        <div class="ph"><img class="zoom" loading="lazy" decoding="async" src="media/fig/robot.jpg" alt="A robot arm opens a microwave door and lifts a laptop lid" ></div>
-        <figcaption>Opening a microwave door and lifting a laptop lid.</figcaption>
-      </figure>
-      <figure class="fig rv" style="margin:0">
-        <div class="ph"><img class="zoom" loading="lazy" decoding="async" src="media/fig/supp_robot_new.jpg" alt="A robot arm pushes open drawers closed in a tall cabinet and a rolling cart" ></div>
-        <figcaption>Pushing passive drawers closed in a tall cabinet and a rolling cart (PyBullet).</figcaption>
-      </figure>
-    </div>
+<!-- Robot -->
+<section class="section" id="robot">
+  <div class="container">
+    <div class="section__head"><h2>Robotic Manipulation in Simulation</h2></div>
+    <div class="frame"><video data-src="media/video/scene_house.mp4" poster="media/video/scene_house.jpg" muted loop playsinline preload="none" controls aria-label="A mobile manipulator in a house populated with reconstructed articulated assets"></video></div>
+    <figure class="fig">
+      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/robot.jpg" alt="A robot arm opens a microwave door and lifts a laptop lid"></div>
+      <figcaption class="caption">A robot arm opens a microwave door and lifts a laptop lid.</figcaption>
+    </figure>
+    <figure class="fig">
+      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/supp_robot_new.jpg" alt="A robot arm pushes open drawers closed in a tall cabinet and a rolling cart"></div>
+      <figcaption class="caption">A robot arm pushes passive drawers closed in a tall cabinet and a rolling cart (PyBullet).</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- CITATION -->
-<section class="sec band center" id="cite">
-  <div class="wrap-copy">
-        <h2 class="hl-head rv" style="font-size:clamp(28px,4.2vw,44px)">RealArt: Reconstructing Functional Articulated 3D Assets From a Single Image</h2>
-    <p class="authors rv">Anonymous Authors</p>
-    <div class="bib rv">
-      <div class="bib-head"><span>BibTeX</span><button class="copy-btn" id="copyBib" type="button">Copy</button></div>
+<!-- BibTeX -->
+<section class="section" id="bibtex">
+  <div class="container">
+    <div class="section__head"><h2>BibTeX</h2></div>
+    <div class="code">
+      <button class="button" id="copyBib" type="button">Copy</button>
 <pre id="bibtex">@inproceedings{realart2027,
   title     = {RealArt: Reconstructing Functional Articulated 3D Assets From a Single Image},
   author    = {Anonymous},
@@ -221,9 +198,6 @@
 </section>
 
 </main>
-
-<footer>
-</footer>
 
 <div class="lb" id="lb" hidden><img alt=""></div>
 </body>
