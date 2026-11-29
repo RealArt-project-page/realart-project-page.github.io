@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="60" y2="60">
+      <stop offset="0" stop-color="#5856d6"/>
+      <stop offset=".55" stop-color="#0071e3"/>
+      <stop offset="1" stop-color="#0f9d8f"/>
+    </linearGradient>
+  </defs>
+  <!-- cabinet body with a shelf -->
+  <rect x="7" y="9" width="29" height="46" rx="4" fill="none" stroke="url(#g)" stroke-width="4"/>
+  <path d="M9 32h25" stroke="url(#g)" stroke-width="3.5"/>
+  <!-- revolute joint axis -->
+  <path d="M38 3v58" stroke="url(#g)" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+  <!-- door swung open on the hinge -->
+  <path d="M38 9 L57 15 L57 49 L38 55 Z" fill="url(#g)"/>
+  <path d="M52 27v10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
