@@ -313,3 +313,10 @@ table.res {
 .frame + .fig, .fig + .frame { margin-top: 2.5rem; }
 .panel > * + * { margin-top: 2.5rem; }
 .panel .caption + .plate, .panel .caption + .frame { margin-top: 2.5rem; }
+
+/* Hero block centered, as on the 4DAnyone page */
+.hero .container > .hero__title,
+.hero .container > .hero__title > span { text-align: center; }
+.hero .authors,
+.hero .affiliations { justify-content: center; }
+@media (max-width: 720px) { .fig[style*="max-width:50%"] { max-width: 100% !important; } }
