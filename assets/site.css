@@ -345,3 +345,9 @@ table.res {
   .hero .container > .hero__title > .hero__title-text, .hero__title-text > span { text-align: center; }
   .hero__logo { height: 3.2rem; }
 }
+
+/* Title breaks after the longer first line */
+.hero__title, .hero__title-text { text-wrap: wrap; }
+@media (max-width: 720px) { .br-wide { display: none; } }
+
+.panel > .frame + .caption, .panel > div > .frame + .caption { margin-top: 0.85rem; }
