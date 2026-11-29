@@ -320,3 +320,4 @@ table.res {
 .hero .authors,
 .hero .affiliations { justify-content: center; }
 @media (max-width: 720px) { .fig[style*="max-width:50%"] { max-width: 100% !important; } }
+.ablation .fig + .fig { margin-top: 4rem; }

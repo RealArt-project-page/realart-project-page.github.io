@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261129e">
-<script src="assets/site.js?v=20261129e" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=20261129f">
+<script src="assets/site.js?v=20261129f" defer></script>
 </head>
 <body>
 <main id="top">
@@ -58,6 +58,22 @@
     <figure class="fig">
       <div class="plate"><img loading="lazy" decoding="async" src="media/fig/method.jpg" width="2600" height="1402" alt="Overview of the RealArt pipeline: functional part decomposition, kinematic modeling, interior completion from open-state references, and physical modeling with execution-guided refinement"></div>
       <figcaption class="caption"><b>Overview of RealArt.</b> Given a single image, RealArt reconstructs a textured, simulation-ready articulated asset through agent-guided functional part decomposition, kinematic modeling, interior completion guided by generated open-state references, and physical modeling with simulation-based validation.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Physical interaction -->
+<section class="section" id="physics">
+  <div class="container">
+    <div class="section__head"><h2>Physical Interaction Validation</h2></div>
+    <div class="frame"><video data-src="media/video/physics.mp4" poster="media/video/physics.jpg" muted loop playsinline preload="none" controls aria-label="Physical interactions with reconstructed assets"></video></div>
+    <figure class="fig">
+      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/drop.jpg" alt="A refrigerator opens and fruit falls from its shelf onto the floor"></div>
+      <figcaption class="caption"><b>Physics interaction.</b> The refrigerator preserves its articulation and interior during interaction; fruit released from a door bin falls under gravity and comes to rest on the floor.</figcaption>
+    </figure>
+    <figure class="fig">
+      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/supp_physical_combined.jpg" alt="Additional physical effects: falling contents, cloth in a rotating drum, a fracturing bottle releasing liquid, a brittle container breaking"></div>
+      <figcaption class="caption"><b>Additional physical effects.</b> From top: contents fall after their support is removed; cloth deforms in a rotating drum; a bottle fractures and releases liquid (SPH); a brittle container breaks into fragments.</figcaption>
     </figure>
   </div>
 </section>
@@ -125,7 +141,7 @@
 </section>
 
 <!-- Ablation -->
-<section class="section" id="ablation">
+<section class="section ablation" id="ablation">
   <div class="container">
     <div class="section__head"><h2>Ablation Studies</h2></div>
     <figure class="fig">
@@ -143,27 +159,11 @@
   </div>
 </section>
 
-<!-- Physical interaction -->
-<section class="section" id="physics">
-  <div class="container">
-    <div class="section__head"><h2>Physical Interaction Validation</h2></div>
-    <div class="frame"><video data-src="media/video/physics.mp4" poster="media/video/physics.jpg" muted loop playsinline preload="none" controls aria-label="Physical interactions with reconstructed assets"></video></div>
-    <figure class="fig">
-      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/drop.jpg" alt="A refrigerator opens and fruit falls from its shelf onto the floor"></div>
-      <figcaption class="caption"><b>Physics interaction.</b> The refrigerator preserves its articulation and interior during interaction; fruit released from a door bin falls under gravity and comes to rest on the floor.</figcaption>
-    </figure>
-    <figure class="fig">
-      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/supp_physical_combined.jpg" alt="Additional physical effects: falling contents, cloth in a rotating drum, a fracturing bottle releasing liquid, a brittle container breaking"></div>
-      <figcaption class="caption"><b>Additional physical effects.</b> From top: contents fall after their support is removed; cloth deforms in a rotating drum; a bottle fractures and releases liquid (SPH); a brittle container breaks into fragments.</figcaption>
-    </figure>
-  </div>
-</section>
 
 <!-- Robot -->
 <section class="section" id="robot">
   <div class="container">
     <div class="section__head"><h2>Robotic Manipulation in Simulation</h2></div>
-    <div class="frame"><video data-src="media/video/teaser_room.mp4" poster="media/video/teaser_room.jpg" muted loop playsinline preload="none" controls aria-label="Reconstructed assets in a Blender-built room, operated by a robot arm"></video></div>
     <figure class="fig">
       <div class="plate"><img loading="lazy" decoding="async" src="media/fig/robot.jpg" alt="A robot arm opens a microwave door and lifts a laptop lid"></div>
       <figcaption class="caption">A robot arm opens a microwave door and lifts a laptop lid.</figcaption>
