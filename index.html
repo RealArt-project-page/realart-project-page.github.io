@@ -80,19 +80,19 @@
     <div class="section__head"><h2>Video Comparisons</h2></div>
     <div data-tabs>
       <div class="tabs__platter"><div class="tabs__list" role="tablist" aria-label="Video comparisons">
-        <button class="tabs__tab" role="tab" aria-selected="true" aria-controls="v-wild" id="vt-wild">In-the-Wild Data</button>
-        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-sim" id="vt-sim" tabindex="-1">SimReady Assets</button>
+        <button class="tabs__tab" role="tab" aria-selected="true" aria-controls="v-sim" id="vt-sim">SimReady Assets</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-wild" id="vt-wild" tabindex="-1">In-the-Wild Data</button>
         <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-agent" id="vt-agent" tabindex="-1">Comparison against Coding Agents</button>
       </div></div>
 
-      <div class="panel" role="tabpanel" id="v-wild" aria-labelledby="vt-wild">
-        <div class="frame"><video data-src="media/video/comp_video.mp4?v=cite" poster="media/video/comp_video.jpg?v=cite" muted loop playsinline preload="none"></video></div>
-        <p class="caption">Articulated assets reconstructed from in-the-wild images: RealArt compared with articulated object reconstruction methods (PAct, MonoArt, Particulate, ArtLLM, SINGAPO, Articulate-Anything)</p>
+      <div class="panel" role="tabpanel" id="v-sim" aria-labelledby="vt-sim">
+        <div class="frame"><video data-src="media/video/comp_simready.mp4?v=cite2" poster="media/video/comp_simready.jpg?v=cite2" muted loop playsinline preload="none" aria-label="Comparison with state-of-the-art methods on SimReady assets"></video></div>
+        <p class="caption">Tools and furniture from SimReady Assets: RealArt compared with articulated object reconstruction methods (PAct, MonoArt, Particulate, ArtLLM, SINGAPO, PhysX-Anything)</p>
       </div>
 
-      <div class="panel" role="tabpanel" id="v-sim" aria-labelledby="vt-sim" hidden>
-        <div class="frame"><video data-src="media/video/comp_simready.mp4?v=cite" poster="media/video/comp_simready.jpg?v=cite" muted loop playsinline preload="none" aria-label="Comparison with state-of-the-art methods on SimReady assets"></video></div>
-        <p class="caption">Tools and furniture from SimReady Assets: RealArt compared with articulated object reconstruction methods (PAct, MonoArt, Particulate, ArtLLM, SINGAPO, PhysX-Anything)</p>
+      <div class="panel" role="tabpanel" id="v-wild" aria-labelledby="vt-wild" hidden>
+        <div class="frame"><video data-src="media/video/comp_video.mp4?v=cite2" poster="media/video/comp_video.jpg?v=cite2" muted loop playsinline preload="none"></video></div>
+        <p class="caption">Articulated assets reconstructed from in-the-wild images: RealArt compared with articulated object reconstruction methods (PAct, MonoArt, Particulate, ArtLLM, SINGAPO, Articulate-Anything)</p>
       </div>
 
       <div class="panel" role="tabpanel" id="v-agent" aria-labelledby="vt-agent" hidden>
@@ -109,24 +109,13 @@
     <div class="section__head"><h2>Figure Comparisons</h2></div>
     <div data-tabs>
       <div class="tabs__platter"><div class="tabs__list" role="tablist" aria-label="Figure comparisons">
-        <button class="tabs__tab" role="tab" aria-selected="true" aria-controls="c-wild" id="ct-wild">In-the-Wild Data</button>
-        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="c-mob" id="ct-mob" tabindex="-1">PhysX-Mobility Dataset</button>
+        <button class="tabs__tab" role="tab" aria-selected="true" aria-controls="c-mob" id="ct-mob">PhysX-Mobility Dataset</button>
         <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="c-sim" id="ct-sim" tabindex="-1">SimReady Assets</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="c-wild" id="ct-wild" tabindex="-1">In-the-Wild Data</button>
         <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="c-agent" id="ct-agent" tabindex="-1">Comparison against Coding Agents</button>
       </div></div>
 
-      <div class="panel" role="tabpanel" id="c-wild" aria-labelledby="ct-wild">
-        <figure class="fig">
-        <div class="plate"><img loading="lazy" decoding="async" src="media/fig/main-comparison.jpg" alt="Qualitative comparison on a laptop, range cooker, office chair, colored sideboard, glass-front cabinet and refrigerator"></div>
-        <figcaption class="caption">Articulated assets reconstructed from in-the-wild images of a laptop, range cooker, office chair, sideboard, glass-front cabinet, and refrigerator: RealArt compared with PAct, MonoArt, Particulate, ArtLLM, SINGAPO, and Articulate-Anything</figcaption>
-        </figure>
-        <figure class="fig" style="max-width:50%;margin-inline:auto">
-        <div class="plate"><img loading="lazy" decoding="async" src="media/fig/IN_THE_WILD.jpg" alt="In-the-wild reconstructions: rice cooker, kettle and refrigerator in kitchen scenes"></div>
-        <figcaption class="caption"><b>In-the-wild results</b></figcaption>
-        </figure>
-      </div>
-
-      <div class="panel" role="tabpanel" id="c-mob" aria-labelledby="ct-mob" hidden>
+      <div class="panel" role="tabpanel" id="c-mob" aria-labelledby="ct-mob">
         <figure class="fig">
         <div class="plate"><img loading="lazy" decoding="async" src="media/fig/benchmark_comparison.jpg" alt="Comparison on PhysX-Mobility: laptop, chest and oven"></div>
         <figcaption class="caption">Laptop, chest, and oven from the PhysX-Mobility dataset: RealArt compared with articulated object reconstruction methods</figcaption>
@@ -137,6 +126,17 @@
         <figure class="fig">
         <div class="plate"><img loading="lazy" decoding="async" src="media/fig/supp_comparison_paired.jpg" alt="Additional comparisons on NVIDIA SimReady assets, closed and open states"></div>
         <figcaption class="caption">Additional SimReady assets shown in closed and open states: RealArt compared with articulated object reconstruction methods</figcaption>
+        </figure>
+      </div>
+
+      <div class="panel" role="tabpanel" id="c-wild" aria-labelledby="ct-wild" hidden>
+        <figure class="fig">
+        <div class="plate"><img loading="lazy" decoding="async" src="media/fig/main-comparison.jpg" alt="Qualitative comparison on a laptop, range cooker, office chair, colored sideboard, glass-front cabinet and refrigerator"></div>
+        <figcaption class="caption">Articulated assets reconstructed from in-the-wild images of a laptop, range cooker, office chair, sideboard, glass-front cabinet, and refrigerator: RealArt compared with PAct, MonoArt, Particulate, ArtLLM, SINGAPO, and Articulate-Anything</figcaption>
+        </figure>
+        <figure class="fig" style="max-width:50%;margin-inline:auto">
+        <div class="plate"><img loading="lazy" decoding="async" src="media/fig/IN_THE_WILD.jpg" alt="In-the-wild reconstructions: rice cooker, kettle and refrigerator in kitchen scenes"></div>
+        <figcaption class="caption"><b>In-the-wild results</b></figcaption>
         </figure>
       </div>
 
