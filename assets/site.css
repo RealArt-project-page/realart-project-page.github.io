@@ -379,3 +379,5 @@ table.res {
 .scrub__t { min-width: 6.5em; text-align: right; font-size: 0.8125rem; font-variant-numeric: tabular-nums; color: var(--text-muted); }
 .scrub + .caption { margin-top: 0.5rem; }
 .frame + .scrub + .fig, .frame + .scrub + .frame { margin-top: 4rem; }
+
+.venue { margin: 0.7rem 0 0; text-align: center; font-size: var(--step-0); font-weight: 700; }
